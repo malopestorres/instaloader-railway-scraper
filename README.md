@@ -1,9 +1,13 @@
 # Instaloader Public Scraper (Railway)
 
-Self-hosted, free, username-only Instagram public profile scraper.
+Self-hosted, free, username-only Instagram public profile scraper using Instaloader 4.16+.
 
-## Endpoint
+## Endpoints
+- `GET /health`
 - `GET /posts?username=academiadeletras.ita&limit=6`
+- `GET /image/{shortcode}` (redirect to fresh CDN URL)
 
-No Instagram login/password required for public profiles.
-Includes in-memory cache (default 15 min) to reduce rate limits.
+## Note on Railway datacenter IPs
+Instagram redirects datacenter IPs (including Railway's shared egress IPs) to `/accounts/login/`.
+When running on a residential/ISP IP (e.g. self-hosted WordPress container on a local machine),
+anonymous profile scraping works with username only — no Instagram login or password required.
